@@ -6,5 +6,5 @@ export default interface Associate {
     supervisor: Supervisor
     coaching1Sent: boolean
     coaching2Sent: boolean
-    individualFeedback: string | undefined
+    individualFeedback?: string
 }
