@@ -28,4 +28,12 @@ describe("getWeeklyProgress", () => {
         expect(coaching1).toBe(0)
         expect(coaching2).toBe(0)
     })
+
+    test("Unequal result for weekly progress", () => {
+        const { total, coaching1, coaching2 } = getWeeklyProgress([associates[0]!])
+
+        expect(total).toBe(2)
+        expect(coaching1).toBe(1)
+        expect(coaching2).toBe(0)
+    })
 })
