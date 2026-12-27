@@ -34,3 +34,7 @@ export const getWeeklyProgress = (associates: Associate[]) => {
 
     return {total, submittedCoaching1, submittedCoaching2}
 }
+
+export const getPendingAssociatesByCoaching = (associates: Associate[], coachingType: CoachingType) => {
+    return associates.filter(associate => getPendingCoachings(associate).includes(coachingType))
+}
