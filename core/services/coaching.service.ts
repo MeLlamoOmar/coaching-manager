@@ -19,18 +19,18 @@ export const getWeeklyProgress = (associates: Associate[]) => {
     const numberOfCoachings = 2
 
     const total = associates.length * numberOfCoachings
-    let coaching1 = 0
-    let coaching2 = 0
+    let submittedCoaching1 = 0
+    let submittedCoaching2 = 0
 
     associates.forEach(associate => {
         if (associate.coaching1Sent) {
-            coaching1 += 1
+            submittedCoaching1 += 1
         }
 
         if (associate.coaching2Sent) {
-            coaching2 += 1
+            submittedCoaching2 += 1
         }
     })
 
-    return {total, coaching1, coaching2}
+    return {total, submittedCoaching1, submittedCoaching2}
 }

@@ -14,26 +14,26 @@ describe("getPendingCoachings", () => {
 
 describe("getWeeklyProgress", () => {
     test("Counts expected coachings and submissions by type", () => {
-        const { total, coaching1, coaching2 } = getWeeklyProgress(associates)
+        const { total, submittedCoaching1, submittedCoaching2 } = getWeeklyProgress(associates)
 
         expect(total).toBe(12)
-        expect(coaching1).toBe(3)
-        expect(coaching2).toBe(3)
+        expect(submittedCoaching1).toBe(3)
+        expect(submittedCoaching2).toBe(3)
     })
 
     test("Returns zero for all counts when the associate list is empty", () => {
-        const { total, coaching1, coaching2 } = getWeeklyProgress([])
+        const { total, submittedCoaching1, submittedCoaching2 } = getWeeklyProgress([])
 
         expect(total).toBe(0)
-        expect(coaching1).toBe(0)
-        expect(coaching2).toBe(0)
+        expect(submittedCoaching1).toBe(0)
+        expect(submittedCoaching2).toBe(0)
     })
 
     test("Unequal result for weekly progress", () => {
-        const { total, coaching1, coaching2 } = getWeeklyProgress([associates[0]!])
+        const { total, submittedCoaching1, submittedCoaching2 } = getWeeklyProgress([associates[0]!])
 
         expect(total).toBe(2)
-        expect(coaching1).toBe(1)
-        expect(coaching2).toBe(0)
+        expect(submittedCoaching1).toBe(1)
+        expect(submittedCoaching2).toBe(0)
     })
 })
